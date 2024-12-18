@@ -7,7 +7,7 @@ This guide walks through the process of setting up the Trading System for develo
 - .NET 6.0 SDK or later
 - Docker and Docker Compose
 - Git
-- SQL Server (for development)
+- PostgreSQL (for development)
 - Visual Studio 2022 or VS Code with C# extensions
 
 ## Development Setup
@@ -27,7 +27,7 @@ This guide walks through the process of setting up the Trading System for develo
 
 3. **Configuration**
    - Copy `appsettings.json.example` to `appsettings.json`
-   - Update database connection strings
+   - Update PostgreSQL connection strings
    - Configure exchange API credentials
 
 4. **Build the Solution**
@@ -98,9 +98,10 @@ Recommended VS Code extensions:
 Common issues and solutions:
 
 1. **Database Connection**
-   - Verify connection strings
-   - Check SQL Server service
-   - Confirm firewall settings
+   - Verify PostgreSQL connection strings
+   - Check PostgreSQL service status
+   - Confirm database user permissions
+   - Verify database exists and is accessible
 
 2. **Docker Issues**
    - Clear Docker cache
@@ -118,7 +119,7 @@ Key environment variables:
 
 ```bash
 ASPNETCORE_ENVIRONMENT=Development
-TRADING_DB_CONNECTION=
+POSTGRES_CONNECTION=
 EXCHANGE_API_KEY=
 EXCHANGE_API_SECRET=
 MONITORING_ENABLED=true
